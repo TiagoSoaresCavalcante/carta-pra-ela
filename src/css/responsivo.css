@@ -1,0 +1,156 @@
+/* 1. CONFIGURAÇÕES GERAIS E FUNDO */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("../img/heart-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Mantém o fundo parado ao rolar */
+    font-family: "Pixelify Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+/* 2. TELA DO ENVELOPE (PULSANTE) */
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+    padding: 20px;
+    z-index: 10;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+#envelope {
+    width: 100%;
+    max-width: 200px; /* Tamanho ideal no PC */
+    height: auto;
+    animation: pulse 1.5s infinite;
+    cursor: pointer;
+}
+
+/* 3. CONTAINER DA CARTA */
+#letter-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.3); /* Escurece levemente o fundo ao abrir */
+}
+
+.letter-window {
+    width: 90vw;
+    max-width: 500px;
+    min-height: 400px;
+    padding: 40px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url("../img/window.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* Espaçamento interno para o texto não bater na moldura */
+    padding-top: 100px; 
+
+    /* Animação de entrada */
+    transform: scale(0.7);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* 4. TEXTOS RESPONSIVOS (DINÂMICOS) */
+h1 {
+    font-size: clamp(22px, 6vw, 32px);
+    margin: 5px 0;
+}
+
+p {
+    font-size: clamp(24px, 8vw, 42px);
+    margin: 10px 0;
+}
+
+/* 5. GATINHO INTERATIVO */
+.cat {
+    width: 80%;
+    max-width: 100px;
+    height: auto;
+    margin: 10px 0;
+    transition: width 0.4s ease;
+}
+
+.letter-window.final .cat {
+    width: 100px;
+}
+
+/* 6. BOTÕES (RESPONSIVIDADE E POSIÇÃO) */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    width: 100%;
+    flex-wrap: wrap; /* Garante que caibam em telas muito estreitas */
+}
+
+.btn {
+    width: 120px;
+    height: auto;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+
+.yes-btn {
+    z-index: 2;
+}
+
+.no-btn {
+    z-index: 1;
+}
+
+/* 7. MEDIA QUERIES (AJUSTES ESPECÍFICOS PARA CELULAR) */
+@media (max-width: 480px) {
+    .letter-window {
+        padding-top: 60px; /* Ajuste para o topo da imagem no mobile */
+        min-height: 320px;
+        width: 85vw;
+    }
+
+    .btn {
+        width: 85px; /* Botões menores para não apertar no celular */
+    }
+
+    .final-text {
+        font-size: 16px;
+        width: 80%;
+    }
+}
+
+/* 8. TEXTO FINAL */
+.final-text {
+    font-size: 20px;
+    line-height: 1.5;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 10px;
+}
